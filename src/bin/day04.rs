@@ -1,6 +1,7 @@
 enum Decision {
     Release,
     Hold,
+    Reject
 }
 struct Batch {
     qty: u32,
@@ -16,11 +17,16 @@ fn main() {
             qty: 5,
             status: Decision::Hold,
         },
+        Batch {
+            qty: 1,
+            status: Decision::Reject,
+        },
     ];
     for b in batches {
         match b.status {
             Decision::Release => println!("Propose {}", b.qty),
             Decision::Hold => println!("Review {}", b.qty),
+            Decision::Reject => println!("Reject {}", b.qty),
         }
     }
 }
