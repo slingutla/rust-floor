@@ -7,5 +7,5 @@ fn total(hourly: &[u32]) -> u32 {
 }
 fn main() {
     let counts = [35, 40, 45];
-    println!("Accepted {}", total(&counts));
+    println!("Accepted {}", total(&counts[1..]));
 }
